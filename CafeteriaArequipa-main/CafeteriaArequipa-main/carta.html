@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="La carta de Café Misti: café de especialidad y sabores arequipeños.">
+    <title>La carta | Café Misti</title>
+    <!-- Hoja de estilos compartida con el sistema de tokens visuales -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Script interactivo que gobierna filtros, estado de local y modal -->
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <!-- =====================================================================
+         TEMA 2: GESTIÓN DE PROYECTOS — BANNER DEL RELEASE ACTUAL
+         Explicación: Comunica la versión actual del entregable, estado en Kanban
+         y enlace directo al modal de colaboración del equipo.
+         ===================================================================== -->
+    <div class="project-release-banner" role="region" aria-label="Información de versión">
+        <div class="banner-inner">
+            <span class="badge-release"><span class="status-indicator" style="background:#4caf50;"></span> v1.3.0 Release</span>
+            <span><strong>Sprint 3:</strong> Finalizado (Kanban: <em>Done</em>) · Carta filtrable & CI/CD activo</span>
+        </div>
+    </div>
+
+    <!-- CABECERA INSTITUCIONAL CON WIDGET DE HORARIO EN TIEMPO REAL -->
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Café Misti, inicio">
+            <span class="brand-mark">CM</span>
+            <span><strong>Café Misti</strong><small>Arequipa, Perú</small></span>
+        </a>
+
+        <!-- TEMA 5: WIDGET EN TIEMPO REAL DEL ESTADO DEL LOCAL -->
+        <div id="shop-status-widget" class="shop-status">
+            <span class="status-indicator"></span>
+            <span>Evaluando horario...</span>
+        </div>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+            <a href="index.html">Inicio</a>
+            <a class="active" href="carta.html">La carta</a>
+            <a href="nosotros.html">Nuestra historia</a>
+            <a href="contacto.html">Visítanos</a>
+        </nav>
+        <a class="button button-small button-dark" href="contacto.html">Encuéntranos <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+        <section class="inner-hero">
+            <p class="eyebrow">Lo que servimos</p>
+            <h1>Una carta para<br><em>saborear despacio.</em></h1>
+            <p>Café peruano, desayunos con intención y dulces que saben a casa.</p>
+        </section>
+
+        <!-- =====================================================================
+             TEMA 5: FUNCIONALIDAD EXTRA CAFETERÍA — FILTRO & BUSCADOR EN VIVO
+             Explicación: Permite al cliente filtrar los productos por categoría
+             o buscar ingredientes en tiempo real mediante app.js.
+             ===================================================================== -->
+        <section class="menu-filter-container" aria-label="Filtro de productos">
+            <div class="filter-controls-row">
+                <!-- Botones con data-filter para interactuar con JavaScript -->
+                <div class="filter-buttons-group">
+                    <button class="filter-btn active" data-filter="all" type="button">Todos</button>
+                    <button class="filter-btn" data-filter="cafe" type="button">Café de especialidad</button>
+                    <button class="filter-btn" data-filter="reposteria" type="button">Para acompañar</button>
+                    <button class="filter-btn" data-filter="sinprisa" type="button">Sin prisa / Infusiones</button>
+                </div>
+                <!-- Buscador reactivo por texto e ingredientes -->
+                <div class="menu-search-wrapper">
+                    <input id="menu-search-input" class="menu-search-input" type="search" placeholder="🔍 Buscar café, postre o sabor..." aria-label="Buscar en la carta">
+                </div>
+            </div>
+            <div class="filter-meta-bar">
+                <span id="menu-items-count">Mostrando 9 productos disponibles</span>
+                <span>Granos de origen Cusco, Cajamarca y Puno · Yanahuara</span>
+            </div>
+        </section>
+
+        <!-- CONTENIDO DEL MENÚ CATEGORIZADO (CON FOTOS DE REFERENCIA Y data-category) -->
+        <section class="menu-content">
+            <!-- CATEGORÍA 1: CAFÉ DE ESPECIALIDAD -->
+            <div class="menu-category" data-cat-title="cafe">
+                <h2>Café de especialidad</h2>
+                <div class="menu-list">
+                    <article class="menu-item" data-category="cafe">
+                        <div class="menu-item-media">
+                            <img class="menu-thumb" src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=400&q=80" alt="Espresso Misti" loading="lazy">
+                        </div>
+                        <div class="menu-item-info">
+                            <h3>Espresso Misti</h3>
+                            <p>Cacao, panela y una textura intensa.</p>
+                        </div>
+                        <strong class="menu-item-price">S/ 8</strong>
+                    </article>
+                    <article class="menu-item" data-category="cafe">
+                        <div class="menu-item-media">
+                            <img class="menu-thumb" src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=400&q=80" alt="Filtrado del día" loading="lazy">
+                        </div>
+                        <div class="menu-item-info">
+                            <h3>Filtrado del día</h3>
+                            <p>Pregúntanos por el origen de esta semana.</p>
+                        </div>
+                        <strong class="menu-item-price">S/ 12</strong>
+                    </article>
+                    <article class="menu-item" data-category="cafe">
+                        <div class="menu-item-media">
+                            <img class="menu-thumb" src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=400&q=80" alt="Latte de canela" loading="lazy">
+                        </div>
+                        <div class="menu-item-info">
+                            <h3>Latte de canela</h3>
+                            <p>Leche cremosa, canela y un toque de miel.</p>
+                        </div>
+                        <strong class="menu-item-price">S/ 13</strong>
+                    </article>
+                    <article class="menu-item" data-category="cafe">
+                        <div class="menu-item-media">
+                            <img class="menu-thumb" src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=400&q=80" alt="Cold brew de altura" loading="lazy">
+                        </div>
+                        <div class="menu-item-info">
+                            <h3>Cold brew de altura</h3>
+                            <p>Suave, frío y preparado durante 16 horas.</p>
+                        </div>
+                        <strong class="menu-item-price">S/ 14</strong>
+                    </article>
+                </div>
+            </div>
+
+            <!-- CATEGORÍA 2: REPOSTERÍA Y DESAYUNOS -->
+            <div class="menu-category" data-cat-title="reposteria">
+                <h2>Para acompañar</h2>
+                <div class="menu-list">
+                    <article class="menu-item" data-category="reposteria">
+                        <div class="menu-item-media">
+                            <img class="menu-thumb" src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=400&q=80" alt="Queso helado" loading="lazy">
+                        </div>
+                        <div class="menu-item-info">
+                            <h3>Queso helado</h3>
+                            <p>La receta tradicional de nuestra ciudad con canela.</p>
+                        </div>
+                        <strong class="menu-item-price">S/ 12</strong>
+                    </article>
+                    <article class="menu-item" data-category="reposteria">
+                        <div class="menu-item-media">
+                            <img class="menu-thumb" src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=400&q=80" alt="Tostada de palta" loading="lazy">
+                        </div>
+                        <div class="menu-item-info">
+                            <h3>Tostada de palta</h3>
+                            <p>Pan de masa madre, palta y huevo de campo.</p>
+                        </div>
+                        <strong class="menu-item-price">S/ 19</strong>
+                    </article>
+                    <article class="menu-item" data-category="reposteria">
+                        <div class="menu-item-media">
+                            <img class="menu-thumb" src="https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=400&q=80" alt="Alfajor de anís" loading="lazy">
+                        </div>
+                        <div class="menu-item-info">
+                            <h3>Alfajor de anís</h3>
+                            <p>Dos capas suaves con manjar de la casa.</p>
+                        </div>
+                        <strong class="menu-item-price">S/ 9</strong>
+                    </article>
+                </div>
+            </div>
+
+            <!-- CATEGORÍA 3: INFUSIONES Y BEBIDAS CALIENTES -->
+            <div class="menu-category" data-cat-title="sinprisa">
+                <h2>Sin prisa</h2>
+                <div class="menu-list">
+                    <article class="menu-item" data-category="sinprisa">
+                        <div class="menu-item-media">
+                            <img class="menu-thumb" src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=400&q=80" alt="Té de hierbas" loading="lazy">
+                        </div>
+                        <div class="menu-item-info">
+                            <h3>Té de hierbas</h3>
+                            <p>Muña, cedrón o hierbaluisa de temporada.</p>
+                        </div>
+                        <strong class="menu-item-price">S/ 8</strong>
+                    </article>
+                    <article class="menu-item" data-category="sinprisa">
+                        <div class="menu-item-media">
+                            <img class="menu-thumb" src="https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=400&q=80" alt="Chocolate caliente" loading="lazy">
+                        </div>
+                        <div class="menu-item-info">
+                            <h3>Chocolate caliente</h3>
+                            <p>Cacao peruano, leche y malvaviscos.</p>
+                        </div>
+                        <strong class="menu-item-price">S/ 14</strong>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER CON ENLACE DIRECTO AL MODAL DE EQUIPO -->
+    <footer class="site-footer">
+        <div class="footer-brand">
+            <span class="brand-mark">CM</span>
+            <div>
+                <strong>Café Misti</strong>
+                <p>Sabor de Arequipa, servido lento.</p>
+            </div>
+        </div>
+        <div class="footer-details">
+            <p>Portal de Flores 116, Yanahuara<br>Arequipa, Perú</p>
+            <p>Mar — Dom · 8:00 am — 9:00 pm</p>
+        </div>
+        <div class="footer-social">
+            <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+            <a href="contacto.html">Escríbenos</a>
+        </div>
+    </footer>
+</body>
+</html>

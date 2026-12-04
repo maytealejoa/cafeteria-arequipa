@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Visita Café Misti en Yanahuara, Arequipa. Contacto y soporte de incidentes.">
+    <title>Visítanos & Soporte | Café Misti</title>
+    <!-- Estilos generales de la cafetería -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Script interactivo de tickets, horario y modales -->
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <!-- =====================================================================
+         TEMA 2: GESTIÓN DE PROYECTOS — BANNER DEL RELEASE ACTUAL
+         ===================================================================== -->
+    <div class="project-release-banner" role="region" aria-label="Información de versión">
+        <div class="banner-inner">
+            <span class="badge-release"><span class="status-indicator" style="background:#4caf50;"></span> v1.3.0 Release</span>
+            <span><strong>Sprint 3:</strong> Finalizado (Kanban: <em>Done</em>) · Módulo de incidentes & CI/CD activo</span>
+            <button class="banner-team-link open-team-modal-trigger" type="button">👥 Equipo & Métricas</button>
+        </div>
+    </div>
+
+    <!-- CABECERA PRINCIPAL CON WIDGET DE HORARIO -->
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Café Misti, inicio">
+            <span class="brand-mark">CM</span>
+            <span><strong>Café Misti</strong><small>Arequipa, Perú</small></span>
+        </a>
+
+        <!-- TEMA 5: WIDGET EN TIEMPO REAL DEL ESTADO DEL LOCAL -->
+        <div id="shop-status-widget" class="shop-status">
+            <span class="status-indicator"></span>
+            <span>Evaluando horario...</span>
+        </div>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+            <a href="index.html">Inicio</a>
+            <a href="carta.html">La carta</a>
+            <a href="nosotros.html">Nuestra historia</a>
+            <a class="active" href="contacto.html">Visítanos</a>
+        </nav>
+        <a class="button button-small button-dark" href="carta.html">Ver carta <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+        <section class="inner-hero">
+            <p class="eyebrow">Tu próxima pausa</p>
+            <h1>Nos vemos<br><em>en la mesa.</em></h1>
+            <p>Estamos en Yanahuara, a un paseo de la plaza y con café listo desde las ocho.</p>
+        </section>
+
+        <!-- FORMULARIO HABITUAL DE VISITA Y RESERVAS -->
+        <section class="contact-layout">
+            <div class="contact-copy">
+                <p class="eyebrow">Visítanos</p>
+                <h2>Ven a decir hola.</h2>
+                <p>¿Quieres reservar una mesa, celebrar algo pequeño o simplemente preguntarnos por el café del día? Escríbenos, te leemos.</p>
+                <div class="contact-info">
+                    <h3>La casa Misti</h3>
+                    <p>Portal de Flores 116, Yanahuara<br>Arequipa, Perú</p>
+                    <p>Martes a domingo<br>8:00 am — 9:00 pm</p>
+                    <p>+51 954 321 876</p>
+                </div>
+            </div>
+            <form class="contact-form" action="#" method="POST">
+                <label for="nombre">Tu nombre
+                    <input id="nombre" name="nombre" type="text" placeholder="¿Cómo te llamas?" required>
+                </label>
+                <label for="correo">Tu correo
+                    <input id="correo" name="correo" type="email" placeholder="nombre@correo.com" required>
+                </label>
+                <label for="mensaje">Tu mensaje
+                    <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos..."></textarea>
+                </label>
+                <button class="button button-primary" type="submit">Enviar mensaje <span aria-hidden="true">↗</span></button>
+            </form>
+        </section>
+
+        <!-- BLOQUE DE MAPA -->
+        <section class="map-block">
+            <span>Estamos aquí · Yanahuara, Arequipa</span>
+        </section>
+    </main>
+
+    <!-- FOOTER INSTITUCIONAL -->
+    <footer class="site-footer">
+        <div class="footer-brand">
+            <span class="brand-mark">CM</span>
+            <div>
+                <strong>Café Misti</strong>
+                <p>Sabor de Arequipa, servido lento.</p>
+            </div>
+        </div>
+        <div class="footer-details">
+            <p>Portal de Flores 116, Yanahuara<br>Arequipa, Perú</p>
+            <p>Mar — Dom · 8:00 am — 9:00 pm</p>
+        </div>
+        <div class="footer-social">
+            <a href="#" class="open-team-modal-trigger">👥 Equipo de Desarrollo</a>
+            <a href="contacto.html#reportar-error">Reportar Incidente</a>
+        </div>
+    </footer>
+
+    <!-- NOTIFICACIÓN TOAST (FEEDBACK VISUAL AL REPORTAR INCIDENTE) -->
+    <div id="incident-toast" class="incident-toast" role="alert" aria-live="assertive"></div>
+
+    <!-- =====================================================================
+         TEMA 1: COLABORACIÓN DE EQUIPO — MODAL INFORMATIVO ACCESIBLE
+         ===================================================================== -->
+    <div id="team-modal" class="team-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-contacto">
+        <div class="modal-backdrop"></div>
+        <div class="team-modal-dialog">
+            <button id="close-team-modal" class="modal-close-btn" type="button" aria-label="Cerrar ventana">×</button>
+            <p class="eyebrow">Herramientas de Desarrollo · 8vo Semestre</p>
+            <h2 id="modal-title-contacto">Equipo de Desarrollo — Café Misti</h2>
+            <p>Proyecto web desarrollado bajo metodología ágil Scrum con integración y entrega continua (CI/CD).</p>
+            
+            <div class="team-grid">
+                <div class="team-member-card">
+                    <strong>Desarrollador 1</strong>
+                    <span class="team-role">Frontend Lead & UI</span>
+                    <p class="team-desc">Diseño semántico HTML5, tokens CSS y filtros interactivos de carta.</p>
+                </div>
+                <div class="team-member-card">
+                    <strong>Desarrollador 2</strong>
+                    <span class="team-role">DevOps & CI/CD</span>
+                    <p class="team-desc">Workflows de GitHub Actions, linters W3C y despliegue a GitHub Pages.</p>
+                </div>
+                <div class="team-member-card">
+                    <strong>Desarrollador 3</strong>
+                    <span class="team-role">QA & Soporte</span>
+                    <p class="team-desc">Sistema de seguimiento de incidentes y validación responsive.</p>
+                </div>
+                <div class="team-member-card">
+                    <strong>Desarrollador 4</strong>
+                    <span class="team-role">Scrum Master / PO</span>
+                    <p class="team-desc">Gestión de backlog, límites WIP en Kanban y cronograma de sprints.</p>
+                </div>
+            </div>
+
+            <div class="modal-channels-box">
+                <h4>Canales Activos de Coordinación</h4>
+                <ul>
+                    <li>💬 <strong>Slack:</strong> <code>#devops-cicd</code> (Alertas CI/CD) y <code>#bugs-incidentes</code> (QA)</li>
+                    <li>🎧 <strong>Discord:</strong> Sala de Daily Standup (Lunes a Viernes 09:00 AM)</li>
+                    <li>🌿 <strong>GitFlow:</strong> Rama actual <code>develop</code> → Release <code>main</code> (v1.3.0)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

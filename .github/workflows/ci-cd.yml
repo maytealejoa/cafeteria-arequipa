@@ -1,0 +1,64 @@
+name: CI/CD Café Misti
+
+on:
+  push:
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SITE_DIR: CafeteriaArequipa-main/CafeteriaArequipa-main
+
+jobs:
+  validate:
+    name: Validar HTML, CSS y JavaScript
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: ${{ env.SITE_DIR }}/package-lock.json
+
+      - name: Instalar herramientas de validación
+        working-directory: ${{ env.SITE_DIR }}
+        run: npm ci --ignore-scripts
+
+      - name: Validar el sitio
+        working-directory: ${{ env.SITE_DIR }}
+        run: npm run check
+
+      - name: Preparar sitio para GitHub Pages
+        working-directory: ${{ env.SITE_DIR }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/cafe-misti-site"
+          cp index.html carta.html nosotros.html contacto.html style.css app.js "$RUNNER_TEMP/cafe-misti-site/"
+
+      - name: Subir artefacto de GitHub Pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/cafe-misti-site
+
+  deploy:
+    name: Publicar en GitHub Pages
+    needs: validate
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar el sitio validado
+        id: deployment
+        uses: actions/deploy-pages@v4

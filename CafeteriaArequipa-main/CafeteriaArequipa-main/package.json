@@ -1,0 +1,12 @@
+{
+  "name": "cafe-misti",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "check": "htmlhint --config .htmlhintrc \"*.html\" && stylelint \"*.css\" && node --check app.js"
+  },
+  "devDependencies": {
+    "htmlhint": "1.6.3",
+    "stylelint": "16.26.1"
+  }
+}
